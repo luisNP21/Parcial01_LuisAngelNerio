@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>listar vuelos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+    <h1>listar vuelos</h1>
+
+    <nav>
+        <a href="{% url 'inicio' %}">inicio</a> |
+        <a href="{% url 'registrar' %}">registrar vuelo</a> |
+        <a href="{% url 'estadisticas' %}">estadisticas</a>
+    </nav>
+
+    {% if vuelos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>nombre</th>
+                    <th>tipo</th>
+                    <th>precio</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in vuelos %}
+                <tr>
+                    <td>{{ v.id }}</td>
+                    <td>{{ v.nombre|lower }}</td>
+                    <td>{{ v.tipo|lower }}</td>
+                    <td>{{ v.precio }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>no hay vuelos</p>
+    {% endif %}
+
+</body>
+</html>
+

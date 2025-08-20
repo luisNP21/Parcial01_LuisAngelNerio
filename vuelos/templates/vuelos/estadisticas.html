@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>estadisticas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+    <h1>estadisticas</h1>
+
+    <nav>
+        <a href="{% url 'inicio' %}">inicio</a> |
+        <a href="{% url 'registrar' %}">registrar vuelo</a> |
+        <a href="{% url 'listar' %}">listar vuelos</a>
+    </nav>
+
+    <ul>
+        <li>total nacionales: {{ total_nacionales }}</li>
+        <li>total internacionales: {{ total_internacionales }}</li>
+        <li>promedio nacionales: {{ promedio_nacionales }}</li>
+    </ul>
+
+</body>
+</html>
+
+

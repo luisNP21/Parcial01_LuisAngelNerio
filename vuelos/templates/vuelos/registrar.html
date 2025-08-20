@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>registrar vuelo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+    <h1>registrar vuelo</h1>
+
+    <nav>
+        <a href="{% url 'inicio' %}">inicio</a> |
+        <a href="{% url 'listar' %}">listar vuelos</a> |
+        <a href="{% url 'estadisticas' %}">estadisticas</a>
+    </nav>
+
+    {% if messages %}
+        <ul>
+            {% for m in messages %}
+                <li>{{ m }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div>
+            <label for="nombre">nombre</label>
+            <input type="text" id="nombre" name="nombre" value="{{ valores.nombre|default:'' }}">
+            {% if errores.nombre %}<div>{{ errores.nombre }}</div>{% endif %}
+        </div>
+
+        <div>
+            <label for="tipo">tipo</label>
+            <select id="tipo" name="tipo">
+                <option value="">selecciona un tipo</option>
+                {% for t in tipos %}
+                    <option value="{{ t }}" {% if valores.tipo == t %}selected{% endif %}>{{ t|lower }}</option>
+                {% endfor %}
+            </select>
+            {% if errores.tipo %}<div>{{ errores.tipo }}</div>{% endif %}
+        </div>
+
+        <div>
+            <label for="precio">precio</label>
+            <input type="number" step="0.01" id="precio" name="precio" value="{{ valores.precio|default:'' }}">
+            {% if errores.precio %}<div>{{ errores.precio }}</div>{% endif %}
+        </div>
+
+        <button type="submit">guardar</button>
+    </form>
+</body>
+</html>
+
